@@ -1,0 +1,17 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/place
+    username: postgres
+    password: adm
+    pool:
+      enabled: true
+    sql:
+      init:
+        mode: always
+        continue-on-error: true
+        platform: postgresql
+  logging:
+    level:
+      org.springframework.r2dbc.connection.init: DEBUG
+      br.com.place: DEBUG          # seu pacote
+      org.springframework.r2dbc: DEBUG
